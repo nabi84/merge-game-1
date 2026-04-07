@@ -693,7 +693,7 @@ export function GameBoard() {
             </div>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <StatCard label="점수" pulse={scorePop} value={formatScore(game.score)} />
+            <StatCard highlight label="점수" pulse={scorePop} value={formatScore(game.score)} />
             <StatCard label="최고" value={formatScore(bestScore)} />
             <StatCard label="연쇄" value={`x${game.lastChain}`} />
             <StatCard label="턴수" value={`${game.turn}`} />
@@ -808,7 +808,17 @@ export function GameBoard() {
   );
 }
 
-function StatCard({ label, pulse, value }: { label: string; pulse?: boolean; value: string }) {
+function StatCard({
+  label,
+  pulse,
+  value,
+  highlight,
+}: {
+  label: string;
+  pulse?: boolean;
+  value: string;
+  highlight?: boolean;
+}) {
   return (
     <div
       className={`korean-card rounded-[0.85rem] border border-black/8 bg-[var(--panel-strong)] px-2.5 py-2 ${
@@ -818,7 +828,13 @@ function StatCard({ label, pulse, value }: { label: string; pulse?: boolean; val
       <p className="text-[11px] font-semibold tracking-[0.03em] text-[var(--ink-soft)]">
         {label}
       </p>
-      <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em] text-[var(--ink)]">{value}</p>
+      <p
+        className={`mt-1.5 font-semibold tracking-[-0.03em] ${
+          highlight ? "score-value-special text-[26px]" : "text-[20px] text-[var(--ink)]"
+        }`}
+      >
+        {value}
+      </p>
     </div>
   );
 }
