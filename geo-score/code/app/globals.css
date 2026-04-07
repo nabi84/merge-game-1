@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-display: "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --grid-color: rgba(15, 23, 42, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-display);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(235, 106, 75, 0.14), transparent 22%),
+    linear-gradient(180deg, #f5efe1 0%, #fbf7ef 38%, #fffdf8 68%, #ffffff 100%);
+  color: #0f172a;
+}
+
+::selection {
+  background: rgba(235, 106, 75, 0.18);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.grid-wash {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.halo-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.halo-panel::before {
+  content: "";
+  position: absolute;
+  inset: -30% auto auto -10%;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
