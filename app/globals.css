@@ -275,6 +275,10 @@ button {
   line-height: 1;
 }
 
+.physics-settled-piece {
+  filter: drop-shadow(0 0 8px rgba(255, 241, 210, 0.36));
+}
+
 .merge-glow::after {
   content: "";
   pointer-events: none;
