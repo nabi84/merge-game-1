@@ -1,4 +1,4 @@
-import { GameBoard } from "@/components/game-board";
+import { GameModeShell } from "@/components/game-mode-shell";
 import { SnackIcon } from "@/components/snack-icon";
 import { PIECE_DEFS } from "@/game/content/theme";
 
@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        <GameBoard />
+        <GameModeShell />
 
         <section className="game-card rounded-[1.5rem] border border-black/8 p-5 sm:p-6">
           <div className="mb-5 flex items-end justify-between gap-4">
